@@ -1,0 +1,35 @@
+# API
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+python-multipart>=0.0.9
+
+# Graph
+neo4j>=5.14.0
+networkx>=3.2
+
+# Vector DB
+pymilvus>=2.4.0
+
+# Kafka
+kafka-python>=2.0.2
+
+# Parsing
+antlr4-python3-runtime>=4.13.0
+tree-sitter==0.21.3
+tree-sitter-languages==1.10.2
+
+# AI / ML
+transformers>=4.38.0
+sentence-transformers>=2.5.0
+numpy>=1.26.0
+
+# Quantum ML
+pennylane>=0.35.0
+pennylane-qiskit>=0.35.0
+qiskit>=1.0.0
+qiskit-aer>=0.13.0
+
+# Reporting
+reportlab>=4.0.0

@@ -1,0 +1,380 @@
+=== PLAN pages: 3 ===
+--- page 1 ---
+
+--- page 2 ---
+
+--- page 3 ---
+
+=== REPORT pages: 13 ===
+--- page 1 ---
+REPORT 
+1. First understand the problem (Why are they even doing this?) 
+Large banks, insurance companies, airlines, government systems still run on COBOL. 
+Some systems have: 
+• 10–100 million+ lines of code  
+• Thousands of programs  
+• Thousands of copybooks  
+• Thousands of business rules  
+Example: 
+A bank has: 
+• Customer account system  
+• Loan system  
+• Credit card system  
+• Risk system  
+• Transaction system  
+Everything is interconnected. 
+Problem: 
+When someone asks: 
+"If I change customer status here, what breaks?" 
+Nobody immediately knows. 
+Traditional tools show: 
+Program A 
+   ↓ 
+Program B 
+   ↓ 
+Database C 
+This only shows: 
+structure 
+--- page 2 ---
+but not: 
+meaning 
+ 
+Example: 
+Suppose COBOL contains: 
+MOVE CUST-STAT-CD TO WS-STATUS 
+Traditional dependency tool sees: 
+CUST-STAT-CD → WS-STATUS 
+But humans ask: 
+"What does CUST-STAT-CD actually mean?" 
+Could mean: 
+• Customer lifecycle status  
+• AML status  
+• Financial risk status  
+• KYC completion status  
+• Batch process status  
+Traditional tools cannot understand that. 
+ 
+2. Their proposed idea 
+Instead of saying: 
+One field = one meaning 
+they say: 
+One field can have multiple possible meanings. 
+Like humans think. 
+ 
+Example: 
+Field: 
+CUST-STAT-CD 
+--- page 3 ---
+Possible meanings: 
+40% → customer lifecycle 
+30% → AML rule 
+20% → financial risk 
+10% → batch processing status 
+Initially: 
+Unknown exact meaning 
+ 
+Then context appears: 
+IF AML-FLAG="Y" 
+MOVE CUST-STAT-CD 
+Now probabilities change: 
+5% customer lifecycle 
+80% AML 
+10% financial risk 
+5% batch 
+Now system says: 
+Most likely AML meaning 
+This is called: 
+semantic state collapse 
+Borrowed from quantum concepts. 
+ 
+3. Why they call it "Quantum Inspired" 
+Real quantum: 
+A qubit can be: 
+0 
+1 
+or both simultaneously 
+ 
+They say: 
+Knowledge can also exist in multiple states. 
+--- page 4 ---
+Example: 
+CUST-STAT-CD 
+can simultaneously mean: 
+KYC 
+Risk 
+AML 
+Lifecycle 
+until context resolves it. 
+ 
+Important: 
+This is NOT actual quantum computing 
+No quantum computer needed. 
+No qubits needed. 
+No quantum hardware needed. 
+They're simply borrowing: 
+• Superposition idea  
+• Probability idea  
+• State transition idea  
+ 
+4. Entire architecture explained simply 
+The diagram has 4 major stages. 
+ 
+Stage 1: Data ingestion 
+Input everything. 
+Sources: 
+COBOL programs 
+PROGRAM1.COB 
+PROGRAM2.COB 
+Copybooks 
+--- page 5 ---
+Shared structures: 
+COPY CUSTOMER-DATA 
+JCL 
+Job execution scripts. 
+Database schemas 
+Tables: 
+CUSTOMER 
+ACCOUNT 
+TRANSACTION 
+Documentation 
+PDFs 
+Word files 
+Comments 
+ 
+Purpose: 
+Collect all enterprise knowledge. 
+ 
+Stage 2: Parsing and graph creation 
+Parser converts raw code into understandable structure. 
+Tools shown: 
+• ANTLR  
+• Tree-sitter  
+ 
+Raw COBOL: 
+READ CUSTOMER-FILE 
+MOVE STATUS TO CUST-STAT-CD 
+Converted into graph: 
+Program 
+    ↓ 
+--- page 6 ---
+Paragraph 
+    ↓ 
+Variable 
+    ↓ 
+Database 
+Relationships: 
+calls 
+contains 
+reads 
+writes 
+depends 
+uses 
+Like: 
+Program A 
+   | 
+calls 
+   ↓ 
+Program B 
+ 
+Program B 
+   | 
+reads 
+   ↓ 
+Customer table 
+ 
+This becomes a knowledge graph. 
+ 
+Stage 3: Semantic enrichment 
+This is the "AI intelligence" part. 
+Traditional graph: 
+Program A → Variable B 
+AI graph: 
+Program A 
+     ↓ 
+Variable B 
+--- page 7 ---
+     ↓ 
+Customer lifecycle 
+     ↓ 
+Risk 
+     ↓ 
+AML 
+Uses: 
+NLP 
+Natural Language Processing 
+Embeddings 
+Convert text into vectors. 
+Example: 
+Customer closed account 
+might become: 
+[0.34,0.67,0.12...] 
+Similar meanings become mathematically close. 
+ 
+Vector database: 
+Examples: 
+• Milvus  
+• pgvector  
+Stores embeddings. 
+ 
+Stage 4: Intelligent reasoning 
+Now system can answer questions. 
+Example: 
+User asks: 
+If I change account status field, what systems are impacted? 
+System: 
+--- page 8 ---
+1. Finds variable  
+2. Traverses graph  
+3. Looks at probabilities  
+4. Predicts impact  
+Output: 
+Affected: 
+ 
+Loan system 
+Credit card system 
+AML rules 
+Reports 
+Customer dashboard 
+ 
+5. Why this is powerful 
+Traditional: 
+A → B → C 
+Quantum inspired: 
+A → B 
+ 
+B may mean: 
+40% KYC 
+30% AML 
+20% Risk 
+10% Lifecycle 
+Context decides. 
+ 
+Advantages: 
+1. Better impact analysis 
+Before modifying code: 
+Can estimate: 
+what breaks? 
+ 
+--- page 9 ---
+2. Preserve tribal knowledge 
+Old COBOL developers retire. 
+Knowledge disappears. 
+System stores knowledge. 
+ 
+3. Faster modernization 
+Can migrate COBOL → Java easier. 
+ 
+4. Hidden rule discovery 
+Example: 
+IF X>5000 
+MOVE Y TO Z 
+AI may discover: 
+This is actually a fraud rule. 
+ 
+5. Duplicate logic detection 
+May find: 
+Program A: 
+Interest=Balance×0.1 
+ 
+Program B: 
+Interest=Balance×0.1 
+Same business logic duplicated. 
+ 
+6. Real-world challenges (important) 
+The diagram mostly shows advantages. 
+Reality also has problems. 
+ 
+Problem 1: Probability may be wrong 
+--- page 10 ---
+Suppose: 
+CUST-STAT-CD 
+actually means: 
+credit risk 
+AI predicts: 
+AML 
+Wrong reasoning happens. 
+ 
+Problem 2: Huge computation 
+Millions of COBOL lines: 
+Need: 
+• Graph database  
+• Vector database  
+• AI models  
+High resources. 
+ 
+Problem 3: Context ambiguity 
+Some meanings may never become clear. 
+Example: 
+MOVE X TO Y 
+No comments. 
+No documentation. 
+AI may struggle. 
+ 
+Problem 4: Explainability 
+Managers ask: 
+Why did AI decide this? 
+System should explain reasoning. 
+--- page 11 ---
+ 
+7. Tech stack explained simply 
+Python 
+Main backend 
+ 
+FastAPI 
+API layer 
+ 
+Neo4j 
+Stores graph 
+Example: 
+Program → Variable → Database 
+ 
+Milvus 
+Stores vectors 
+ 
+HuggingFace Transformers 
+Understands text meaning. 
+ 
+PyTorch 
+ML framework 
+ 
+Kafka 
+Handles data streaming 
+ 
+Docker 
+Packages application 
+ 
+--- page 12 ---
+Kubernetes 
+Deploys at scale 
+ 
+8. Is QML (Quantum Machine Learning) actually necessary? 
+This is probably the biggest research question. 
+My analysis: 
+For most enterprises: 
+You can achieve 80–90% of this using normal AI/ML 
+Using: 
+• Transformers  
+• Knowledge graphs  
+• Vector embeddings  
+• Graph Neural Networks  
+without QML. 
+QML currently: 
+• immature  
+• expensive  
+• difficult  
+• lacks enterprise adoption  
+So the "quantum inspired" label here is mostly: 
+a conceptual framework 
+rather than a strict requirement. 
+ 
+9. Final simplified one-line explanation 
+"Instead of treating COBOL code as static connections between files, this approach 
+treats enterprise knowledge like human thinking—multiple meanings exist at once, and 
+context helps determine the most likely meaning. " 
+ 
+For your meeting with Mahesh sir tomorrow, you could summarize it in one sentence: 
+--- page 13 ---
+"We are proposing an intelligent COBOL knowledge graph where program entities can 
+hold multiple probabilistic meanings and context dynamically resolves the most 
+relevant meaning for impact analysis and modernization. " 
+ 

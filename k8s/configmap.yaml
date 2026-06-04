@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cobol-kg-config
+  namespace: cobol-kg
+data:
+  NEO4J_URI: "bolt://neo4j.cobol-kg.svc:7687"
+  MILVUS_HOST: "milvus.cobol-kg.svc"
+  MILVUS_PORT: "19530"
+  KAFKA_BOOTSTRAP: "kafka.cobol-kg.svc:9092"
+  HF_MODEL_NAME: "sentence-transformers/all-MiniLM-L6-v2"
+  USE_NEO4J: "true"
+  USE_MILVUS: "true"
+  USE_KAFKA: "true"
+  USE_QML: "true"
