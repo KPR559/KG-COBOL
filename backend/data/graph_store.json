@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "id": "program:TEST88",
+      "label": "TEST88",
+      "type": "program",
+      "source_file": "l88.cob",
+      "source_files": [
+        "l88.cob"
+      ]
+    },
+    {
+      "id": "variable:ACCT-STAT-CD",
+      "label": "ACCT-STAT-CD",
+      "type": "variable",
+      "source_file": "l88.cob",
+      "source_files": [
+        "l88.cob"
+      ]
+    },
+    {
+      "id": "condition_name:ACTIVE-ACCOUNT",
+      "label": "ACTIVE-ACCOUNT",
+      "type": "condition_name",
+      "source_file": "l88.cob",
+      "values": "'A'",
+      "parent_variable": "ACCT-STAT-CD",
+      "source_files": [
+        "l88.cob"
+      ]
+    },
+    {
+      "id": "condition_name:CLOSED-ACCOUNT",
+      "label": "CLOSED-ACCOUNT",
+      "type": "condition_name",
+      "source_file": "l88.cob",
+      "values": "'C'",
+      "parent_variable": "ACCT-STAT-CD",
+      "source_files": [
+        "l88.cob"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "program:TEST88|contains|variable:ACCT-STAT-CD",
+      "source": "program:TEST88",
+      "target": "variable:ACCT-STAT-CD",
+      "relation": "contains"
+    },
+    {
+      "id": "variable:ACCT-STAT-CD|has_condition|condition_name:ACTIVE-ACCOUNT",
+      "source": "variable:ACCT-STAT-CD",
+      "target": "condition_name:ACTIVE-ACCOUNT",
+      "relation": "has_condition"
+    },
+    {
+      "id": "variable:ACCT-STAT-CD|has_condition|condition_name:CLOSED-ACCOUNT",
+      "source": "variable:ACCT-STAT-CD",
+      "target": "condition_name:CLOSED-ACCOUNT",
+      "relation": "has_condition"
+    }
+  ]
+}

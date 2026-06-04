@@ -1,0 +1,18 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. LOAN-PROC.
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+           COPY CUSTOMER-DATA.
+           05  LOAN-STATUS       PIC X(2).
+       LINKAGE SECTION.
+           05  L-CUST-ID         PIC 9(10).
+           05  L-CUST-STAT       PIC X(2).
+       PROCEDURE DIVISION USING L-CUST-ID L-CUST-STAT.
+           MOVE L-CUST-STAT TO CUST-STAT-CD
+           IF CUST-STAT-CD = "SU"
+               MOVE "AP" TO LOAN-STATUS
+           END-IF
+           READ CUSTOMER-FILE
+           WRITE ACCOUNT-TABLE
+           CALL "CC-PROC" USING CUST-ID
+           GOBACK.
